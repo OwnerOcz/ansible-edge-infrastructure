@@ -1,0 +1,32 @@
+﻿---
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+- name: Enable Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Configure default Nginx site
+  ansible.builtin.copy:
+    dest: /etc/nginx/sites-available/default
+    mode: '0644'
+    content: |
+      server {
+          listen {{ http_port }} default_server;
+          listen [::]:{{ http_port }} default_server;
+          server_name _;
+          location / {
+              return 200 'edge server ok\n';
+              add_header Content-Type text/plain;
+          }
+      }
+  notify: Reload Nginx
+
+- name: Validate Nginx configuration
+  ansible.builtin.command: nginx -t
+  changed_when: false

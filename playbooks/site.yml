@@ -1,0 +1,9 @@
+﻿---
+- name: Configure edge infrastructure
+  hosts: edge
+  become: true
+  roles:
+    - nginx
+    - tls
+    - firewall
+    - logging

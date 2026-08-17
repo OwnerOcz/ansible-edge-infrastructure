@@ -1,0 +1,33 @@
+﻿---
+- name: Install UFW
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+  when: firewall_enabled
+
+- name: Allow SSH
+  community.general.ufw:
+    rule: allow
+    port: "{{ ssh_port }}"
+    proto: tcp
+  when: firewall_enabled
+
+- name: Allow HTTP
+  community.general.ufw:
+    rule: allow
+    port: "{{ http_port }}"
+    proto: tcp
+  when: firewall_enabled
+
+- name: Allow HTTPS
+  community.general.ufw:
+    rule: allow
+    port: "{{ https_port }}"
+    proto: tcp
+  when: firewall_enabled
+
+- name: Enable UFW
+  community.general.ufw:
+    state: enabled
+    policy: deny
+  when: firewall_enabled

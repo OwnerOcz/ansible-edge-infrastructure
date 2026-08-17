@@ -1,0 +1,6 @@
+﻿---
+http_port: 80
+https_port: 443
+firewall_enabled: true
+ssh_port: 22
+proxy_upstreams: []

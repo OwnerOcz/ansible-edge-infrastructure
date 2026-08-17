@@ -1,0 +1,12 @@
+﻿---
+- name: Install TLS utilities
+  ansible.builtin.apt:
+    name:
+      - openssl
+      - ca-certificates
+    state: present
+
+- name: TLS status
+  ansible.builtin.debug:
+    msg: 'TLS automation is disabled until certificates are configured.'
+  when: not tls_enabled

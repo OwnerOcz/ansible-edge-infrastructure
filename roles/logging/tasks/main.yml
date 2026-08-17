@@ -1,0 +1,18 @@
+﻿---
+- name: Ensure Nginx log directory exists
+  ansible.builtin.file:
+    path: "{{ nginx_log_dir }}"
+    state: directory
+    owner: www-data
+    group: adm
+    mode: '0755'
+
+- name: Check Nginx service
+  ansible.builtin.service_facts:
+
+- name: Verify Nginx service
+  ansible.builtin.assert:
+    that:
+      - ansible_facts.services['nginx.service'] is defined
+      - ansible_facts.services['nginx.service'].state == 'running'
+    fail_msg: Nginx service is not running
